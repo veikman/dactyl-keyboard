@@ -779,6 +779,48 @@ custom-bodies:
                         intrinsic-rotation: [π/4, 0, 0],
                         extrinsic-offset: [0, 0, 17.5]},
             size: [150, 150, 50]}]
+wrist-rest:
+  include: true  # WIP
+  anchoring:
+    anchor: ca-near-base
+    intrinsic-offset: [7.5, -30, 0]
+  plinth-height: 5
+  shape:
+    spline:
+      main-points:
+      - position: [0, 0]
+        alias: plinth-nw0
+      - position: [5, 5]
+        alias: plinth-nw1
+      - position: [45, 5]
+        alias: plinth-ne
+      - position: [50, 0]
+      - position: [50, -45]
+      - position: [30, -65]
+      - position: [5, -65]
+      - position: [0, -60]
+        alias: plinth-sw
+      - position: [0, -5]
+    lip:
+      inset: -0.6
+      height: 1.5
+    pad:
+      height:
+        surface-range: 8
+        lip-to-surface: 3
+        below-lip: 6
+      surface:
+        edge:
+          inset: 8
+          resolution: 5
+  sprues:
+    include: true
+    inset: 10
+    diameter: 12
+    positions:
+    - anchor: plinth-sw
+    - anchor: plinth-ne
+  mould-thickness: 2
 bottom-plates:
   combine: true
   thickness: 2.5
@@ -1487,6 +1529,30 @@ tweaks:
     - [ca-near-lower-1]
     - [ca-near-lower-1, {anchoring: {extrinsic-offset: [-6, 0, 0]}}]
     - [bottom-main-S, null, 0, 2]
+  wrist-rest-bridge:
+    # WIP: To be moved to another file, in whole or in part, wrests-rests to be
+    # included from that file, and perhaps defined in it.
+    # An extension of the plastic base of a wrist rest, holding a magnet,
+    # connecting it to the main body.
+  - to-ground: true
+    hull-around:
+    - [sec-wrist-0a]
+    - [plinth-nw0, null, 1, 2]
+    - [sec-wrist-1a]
+    - [sec-wrist-1b]
+  - to-ground: true
+    hull-around:
+    - [plinth-nw0, null, 1, 2]
+    - [sec-wrist-1b]
+    - [sec-wrist-1c]
+    - [sec-wrist-1d]
+    - [sec-wrist-0b]
+    - [sec-wrist-0c]
+  wrist-rest-magnet0:
+  - #cut: true
+    highlight: true
+    hull-around:
+    - [sec-wrist-1a, {size: [19.1, 4.6, 4.6]}]
 mcu:
   # With stiff wires between the keys, there is no need for an MCU shelf in a
   # Concertina, and therefore no need to specify any of the properties of the
@@ -1710,6 +1776,44 @@ secondaries:
       anchor: ca-near-upper-1
       intrinsic-offset: [2, 1, 9]
     size: 2
+  # For attaching a wrist rest to each bookend:
+  sec-wrist-0a:
+    anchoring:
+      anchor: plinth-nw1
+      segment: 1
+      intrinsic-offset: [0, 0, -6]
+  sec-wrist-0b:
+    anchoring:
+      anchor: plinth-nw0
+      segment: 1
+      intrinsic-offset: [0, -20, 0]
+  sec-wrist-0c:
+    anchoring:
+      anchor: plinth-nw0
+      segment: 1
+      # Dip to the height of sec-wrist-0a.
+      intrinsic-offset: [0, -32, -6]
+  sec-wrist-1x:
+    anchoring:
+      anchor: ci-near-base
+      intrinsic-offset: [-1, 0, 18.5]
+  sec-wrist-1a:
+    anchoring:
+      anchor: sec-wrist-1x
+      # Dip to the height of sec-wrist-0a.
+      intrinsic-offset: [0, 0, -6]
+  sec-wrist-1b:
+    anchoring:
+      anchor: sec-wrist-1x
+      intrinsic-offset: [-10, 0, 0]
+  sec-wrist-1c:
+    anchoring:
+      anchor: sec-wrist-1x
+      intrinsic-offset: [-30, 0, 0]
+  sec-wrist-1d:
+    anchoring:
+      anchor: sec-wrist-1x
+      intrinsic-offset: [-42, 0, -6]
   # Other:
   sec-far-wall-4:
     anchoring:
