@@ -167,7 +167,7 @@
   (apply model/cube (repeat 3 (getopt :ports id :holder :thickness))))
 
 (defn- port-set
-  "The positive or negative space for all ports."
+  "The positive or negative space for all ports in named bodies."
   [getopt bodies positive]
   (apply maybe/union
     (map (fn [id]

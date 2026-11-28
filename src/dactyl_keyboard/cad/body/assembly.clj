@@ -51,11 +51,13 @@
         (wrist/plinth-plastic getopt)
         (twanges getopt {:include-positive true, :include-top true,
                          :bodies #{:wrist-rest}}))
+      (auxf/ports-positive getopt #{:wrist-rest})
       (when (and (getopt :wrist-rest :preview)
                  (getopt :wrist-rest :bottom-plate :include))
         (bottom/wrist-positive getopt)))
     (custom-negatives getopt :wrist-rest
-      (getopt :wrist-rest :bottom-plate :include))))
+      (getopt :wrist-rest :bottom-plate :include))
+    (auxf/ports-negative getopt #{:wrist-rest})))
 
 (defn wrist-rest-rubber-casting-mould-right
   "A thin shell that fits on top of the right-hand-side wrist-rest model.
