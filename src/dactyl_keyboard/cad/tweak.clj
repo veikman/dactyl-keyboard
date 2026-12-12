@@ -231,6 +231,8 @@
   {:pre [(set? bodies) (every? keyword bodies)]}
   (filterv
     (every-pred
+      ;; For a given tweak to be selected, it has to pass all of the following
+      ;; filter functions. Each passes if it returns a value castable to true.
       (fn [node] (bodies (get-body getopt node)))
       (fn [node]
         (if (nil? projected-at-ground)
@@ -244,15 +246,17 @@
         (or (and include-negative cut)
             (and include-positive (not cut))))
       (fn [node]
+        ;; not= in this filter function purposely distinguishes between false
+        ;; and nil for the include-top and include-bottom selectors.
         (or (and (or (and include-bottom
                           (bottom? node))
                      (and polyfilled-at-ground
                           (polyfilled-at-ground? node))
                      (and projected-at-ground
                           (projected-at-ground? node)))
-                 (not= include-top false (not (top? node))))
+                 (not= false include-top (not (top? node))))
             (and include-top (top? node)
-                 (not= include-bottom false (not (bottom? node)))))))
+                 (not= false include-bottom (not (bottom? node)))))))
     (tweak-forest getopt)))
 
 (defn union-3d
