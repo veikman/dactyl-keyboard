@@ -38,7 +38,10 @@
   This includes negative sandbox shapes, applied to all bodies."
   [getopt body bottom]
   (maybe/union
-    (twanges getopt {:include-negative true, :include-bottom bottom,
+    (twanges getopt {:include-negative true,
+                     ;; Ignore whether each tweak has a bottom part, unless the
+                     ;; bottom argument is true.
+                     :include-bottom (or bottom nil),
                      :include-top true, :bodies #{body}})
     (sandbox/negative getopt)))
 

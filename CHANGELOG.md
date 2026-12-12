@@ -52,8 +52,11 @@ version 0.2.0, thus covering only a fraction of the project’s history.
   slicing software from adding support material inside the hollows.
 
 ### Fixed
-- Fixed problems related to keycap size by upgrading to v0.8.0 of the
+- Problems related to keycap size by upgrading to v0.8.0 of the
   `dmote-keycap` library.
+- An unintentional dependency between the inclusion of a bottom plate for a
+  given body and the inclusion of negative tweaks for that body, when those
+  tweaks had a bottom component to them.
 
 ## [Version 0.7.0] - 2021-04-10
 ### Changed
