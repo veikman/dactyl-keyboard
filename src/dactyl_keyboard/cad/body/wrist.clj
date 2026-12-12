@@ -6,9 +6,10 @@
 ;;; A body for supporting the user’s wrists.
 
 ;;; This body is not generally expected to have any keys or tweaks, but can be
-;;; joined to the main body by tweaks, more commonly by adjustable screws. It
-;;; is distinguished by the option of multiple materials: A hard base and a
-;;; soft pad, typically cast in silicone.
+;;; joined to the main body by tweaks (e.g. holding magnets) or adjustable
+;;; screws. The wrist rest is distinguished by the option of multiple
+;;; materials: A hard base and a soft pad, typically cast in silicone using a
+;;; mould generated here.
 
 (ns dactyl-keyboard.cad.body.wrist
   (:require [scad-clj.model :as model]
