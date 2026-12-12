@@ -26,13 +26,21 @@
     ;; Leaf b is anchored a little more directly to the central housing.
      :l-b {:anchoring {:anchor :c1}}
     ;; Branch nodes follow.
+    ;; The b-b* series differs internally only in :at-ground.
      :b-a {:above-ground true
            :body :central-housing
            :hull-around [:l-a]}
-     :b-b {:cut true
-           :to-ground true
-           :at-ground false
-           :hull-around [:l-a]}
+     :b-b0 {:cut true
+            :to-ground true
+            :at-ground false
+            :hull-around [:l-a]}
+     :b-b1 {:cut true
+            :to-ground true
+            :hull-around [:l-a]}
+     :b-b2 {:cut true
+            :to-ground true
+            :at-ground true
+            :hull-around [:l-a]}
      :b-c0 {:shadow-ground true
             :hull-around [:l-b]}
      :b-c1 {:above-ground true
@@ -51,19 +59,21 @@
     :tweaks
       (let [k key->digest]
         {:a [(k :l-a) (k :b-a)]
-         :b [(k :b-b)]
+         :b [(k :b-b0) (k :b-b1) (k :b-b2)]
          :c [(k :b-c0) (k :b-c1)]})}))
 
 (defn- vary-body
   "Apply a set of criteria varied by the target set of bodies.
-  Require that the return value for the main and central housing bodies is the
-  union of the return value for each body on its own. Discard that union and
-  return the smaller values separately."
+  Return a vector of two vectors: Tweaks for the main body, and tweaks for the
+  central housing."
   [criteria]
   (let [[x y z] (mapv #(select getopt (merge criteria {:bodies %}))
                        [#{:main} #{:central-housing} #{:main :central-housing}])
         back (fn [ds] (mapv #(get digest->key %) ds))]
+    ; Require that the return value for both bodies is the union of the return
+    ; value for each body on its own.
     (assert (= (setlib/union (set x) (set y)) (set z)))
+    ; Do not return the union.
     (mapv back [x y])))
 
 (deftest screening
@@ -102,12 +112,12 @@
                        :include-negative true
                        :include-bottom true
                        :include-top true})
-           [[:b-b] []])))
+           [[:b-b0 :b-b1 :b-b2] []])))
   (testing "inclusively negative"
     (is (= (vary-body {:include-negative true
                        :include-bottom true
                        :include-top true})
-           [[:b-b] []])))
+           [[:b-b0 :b-b1 :b-b2] []])))
   (testing "not at any level"
     (is (= (vary-body {:include-negative true
                        :include-positive true
@@ -118,7 +128,7 @@
     (is (= (vary-body {:include-negative true
                        :include-positive true
                        :include-bottom true})
-           [[] [:b-c0 :b-c1]])))
+           [[:b-b1 :b-b2] [:b-c0 :b-c1]])))
   (testing "exclusively at ground"
     (is (= (vary-body {:include-negative true
                        :include-positive true
@@ -134,13 +144,13 @@
     (is (= (vary-body {:include-negative true
                        :include-positive true
                        :include-top true})
-           [[:l-a :b-b] [:b-a :b-c1]])))
+           [[:l-a :b-b0 :b-b1 :b-b2] [:b-a :b-c1]])))
   (testing "exclusively above ground"
     (is (= (vary-body {:include-negative true
                        :include-positive true
                        :include-bottom false
                        :include-top true})
-           [[:l-a :b-b] [:b-a]])))
+           [[:l-a :b-b0] [:b-a]])))
   (testing "inclusively not above ground"
     (is (= (vary-body {:include-negative true
                        :include-positive true
@@ -155,10 +165,10 @@
     (is (= (vary-body {:include-positive true
                        :include-negative true
                        :projected-at-ground true})
-           [[] [:b-c0]])))
+           [[:b-b1 :b-b2] [:b-c0]])))
   (testing "everything"
     (is (= (vary-body {:include-positive true
                        :include-negative true
                        :include-bottom true
                        :include-top true})
-           [[:l-a :b-b] [:b-a :b-c0 :b-c1]]))))
+           [[:l-a :b-b0 :b-b1 :b-b2] [:b-a :b-c0 :b-c1]]))))
