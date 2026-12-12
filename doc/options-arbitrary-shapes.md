@@ -111,7 +111,8 @@ Additionally, on a common theme:
 - `at-ground` (optional): If `true`, influence the shape of the bottom plate
   under `body`.
 - `to-ground` (optional): If `true`, extend vertically from the stated position
-  all the way to the ground plane.
+  all the way to the ground plane. This is analogous to the `to-ground` option
+  for [key-cluster walls](options-nested.md).
 - `shadow-ground` (optional): If `true`, project onto the ground plane when
   shaping the bottom plate.
 - `polyfill` (optional): If `true`, fill out the bottom plate using polygons.
@@ -172,5 +173,5 @@ Even with attention to side effects, many possible combinations are partly
 redundant.
 
 The reason why the parameters interact this way is so that default values can
-be both consistent, conservative and good for rendering performance, while all
+be consistent, conservative, and good for rendering performance, while all
 effects are still fully controllable with a fairly terse configuration.
