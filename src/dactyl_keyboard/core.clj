@@ -197,7 +197,7 @@
       :modules (central-housing-modules getopt)
       :model-precursor assembly/central-housing})
    (when (and (getopt :wrist-rest :include)
-              (not (= (getopt :wrist-rest :style) :solid)))
+              (not= (getopt :wrist-rest :style) :solid))
      {:name "body-wrist-rest"
       ::body :wrist-rest
       :modules (concat (flange/relevant-modules getopt :wrist-rest)
@@ -244,7 +244,8 @@
    (when (and (getopt :wrist-rest :include)
               (getopt :wrist-rest :bottom-plate :include)
               (not (and (getopt :main-body :bottom-plate :include)
-                        (getopt :bottom-plates :combine))))
+                        (getopt :bottom-plates :combine)
+                        (not= (getopt :wrist-rest :style) :basic))))
      ;; Include a bottom plate just for each wrist rest in isolation.
      {:name "bottom-plate-wrist-rest"
       :modules (flange/relevant-modules getopt :wrist-rest)
@@ -254,7 +255,8 @@
    (when (and (getopt :main-body :bottom-plate :include)
               (getopt :bottom-plates :combine)
               (or (and (getopt :wrist-rest :include)
-                       (getopt :wrist-rest :bottom-plate :include))
+                       (getopt :wrist-rest :bottom-plate :include)
+                       (not= (getopt :wrist-rest :style) :basic))
                   (getopt :central-housing :derived :include-main)))
      ;; Include a bottom plate that is as large as possible, covering the
      ;; combination of each main body and its wrist rest, where applicable, and

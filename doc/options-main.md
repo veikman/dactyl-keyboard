@@ -408,8 +408,11 @@ If `true`, include a wrist rest with the keyboard.
 
 The style of the wrist rest. Available styles are:
 
-- `threaded`: threaded fasteners connect the case and wrist rest.
+- `basic`: even if they are directly adjacent, the case and wrist rest are not linked in the application.
 - `solid`: the case and wrist rest are joined together by `tweaks` as a single piece of plastic.
+- `threaded`: threaded fasteners connect the case and wrist rest.
+
+In the `basic` style, you may freely establish a connection by dovetails, magnets, glue, hinges, or other means, but there is no specific support for such connections in the application.
 
 ### Parameter <a id="wrist-rest-preview">`preview`</a>
 
@@ -580,9 +583,11 @@ Preview mode. If `true`, put a model of the plate in the same file as the body i
 
 ### Parameter <a id="bottom-plates-combine">`combine`</a>
 
-If `true`, combine bottom plates for as many bodies as possible.
+If `true`, combine bottom plates for different bodies.
 
-This can be used with the `solid` style of wrist rest to get a plate that helps lock the wrist rest to the main body, and with a central housing to get a single, bilateral plate that extends from side to side. This larger plate can require a large build volume.
+This can be used with a central housing to get a single, bilateral plate that extends from side to side. This larger plate can require a large build volume.
+
+If you also set the `style` of a `wrist-rest` to `solid`, this option can be used to lock that wrist rest to the main body by their combined bottom plate.
 
 ### Parameter <a id="bottom-plates-thickness">`thickness`</a>
 

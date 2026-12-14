@@ -309,9 +309,14 @@
    [[:wrist-rest :style]
     {:default :threaded :parse-fn keyword :validate [::valid/wrist-rest-style]}
     "The style of the wrist rest. Available styles are:\n\n"
-    "- `threaded`: threaded fasteners connect the case and wrist rest.\n"
+    "- `basic`: even if they are directly adjacent, the case and wrist "
+    "rest are not linked in the application.\n"
     "- `solid`: the case and wrist rest are joined together by `tweaks` "
-    "as a single piece of plastic."]
+    "as a single piece of plastic.\n"
+    "- `threaded`: threaded fasteners connect the case and wrist rest.\n\n"
+    "In the `basic` style, you may freely establish a connection by "
+    "dovetails, magnets, glue, hinges, or other means, but there is no "
+    "specific support for such connections in the application."]
    [[:wrist-rest :preview]
     {:default false :parse-fn boolean}
     "Preview mode. If `true`, this puts a model of the wrist rest in the same "
@@ -498,11 +503,13 @@
     "the body it closes. Not for printing."]
    [[:bottom-plates :combine]
     {:default false :parse-fn boolean}
-    "If `true`, combine bottom plates for as many bodies as possible.\n\n"
-    "This can be used with the `solid` style of wrist rest to get a plate "
-    "that helps lock the wrist rest to the main body, and with a central "
-    "housing to get a single, bilateral plate that extends from side to side. "
-    "This larger plate can require a large build volume."]
+    "If `true`, combine bottom plates for different bodies.\n\n"
+    "This can be used with a central housing to get a single, bilateral plate "
+    "that extends from side to side. This larger plate can require a large "
+    "build volume.\n\n"
+    "If you also set the `style` of a `wrist-rest` to `solid`, this option "
+    "can be used to lock that wrist rest to the main body by their combined "
+    "bottom plate."]
    [[:bottom-plates :thickness]
     {:default 1 :parse-fn num}
     "The thickness (i.e. height) in mm of all bottom plates you choose to "

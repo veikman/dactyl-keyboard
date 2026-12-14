@@ -213,7 +213,8 @@
       (maybe/union
         (case-positive-2d getopt)
         (when (and (getopt :wrist-rest :include)
-                   (getopt :wrist-rest :bottom-plate :include))
+                   (getopt :wrist-rest :bottom-plate :include)
+                   (not= (getopt :wrist-rest :style) :basic))
           (wrist/hulled-block-pairs getopt)
           (wrist-positive-2d getopt))))))
 

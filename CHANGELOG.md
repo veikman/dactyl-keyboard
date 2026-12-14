@@ -43,6 +43,7 @@ version 0.2.0, thus covering only a fraction of the project’s history.
 - The port-holder type `through-hole`. This enables ports that are walled,
   but not at the bottom.
 - The MCU type `rpi-pico`.
+- The wrist-rest type `basic`. None of the frills.
 - Bundled designs:
     - Added a `kailh.yaml` file for PG1511-style switches on a
       Concertina.

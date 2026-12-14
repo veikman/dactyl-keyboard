@@ -119,7 +119,7 @@
   (spec/map-of compass/cardinals (spec/and (complement neg?)
                                            #(<= % (* 3/8 tarmi/π)))))
 
-(spec/def ::wrist-rest-style #{:threaded :solid})
+(spec/def ::wrist-rest-style #{:basic :solid :threaded})
 (spec/def ::wrist-position-style #{:partner-side :mutual})
 (spec/def ::wrist-block #{:partner-side :wrist-side})
 (spec/def ::column-disposition
