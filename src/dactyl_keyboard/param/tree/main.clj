@@ -307,7 +307,7 @@
     {:default false :parse-fn boolean}
     "If `true`, include a wrist rest with the keyboard."]
    [[:wrist-rest :style]
-    {:default :threaded :parse-fn keyword :validate [::valid/wrist-rest-style]}
+    {:default :basic :parse-fn keyword :validate [::valid/wrist-rest-style]}
     "The style of the wrist rest. Available styles are:\n\n"
     "- `basic`: even if they are directly adjacent, the case and wrist "
     "rest are not linked in the application.\n"

@@ -525,6 +525,7 @@ main-body:
     emitter-diameter: 4
     interval: 16.8
 wrist-rest:
+  style: threaded
   anchoring:
     intrinsic-offset: [9, -155, 0]
   plinth-height: 2

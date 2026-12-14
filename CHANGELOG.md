@@ -7,6 +7,8 @@ version 0.2.0, thus covering only a fraction of the project’s history.
 ### Changed
 - The default type of microcontroller has changed, from `promicro` to
   `rpi-pico`.
+- The default style of wrist rest has changed, from `threaded` to the new
+  `basic`.
 - Modified the design of keycaps on the Concertina, using and matching
   the full set of caps bundled with `dmote-keycap` v0.8.0.
 - The `ports` feature is now more general, in a way that breaks backwards
